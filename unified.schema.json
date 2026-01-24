@@ -1,1 +1,101 @@
+```json
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "统一传感器数据格式",
+  "description": "由邹淇琦维护的统一格式定义",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "会话ID，由数据合并服务分配"
+    },
 
+
+    
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601格式的UTC时间戳"
+    },
+    "user_id": {
+      "type": "string", 
+      "description": "用户标识符"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "eye_tracking": {
+          "type": "object",
+          "properties": {
+            "gaze_point": {
+              "type": "object",
+              "properties": {
+                "x": {"type": "number"},
+                "y": {"type": "number"}
+              },
+              "required": ["x", "y"],
+              "description": "凝视点屏幕坐标"
+            },
+            "blink": {
+              "type": "boolean",
+              "description": "是否眨眼"
+            },
+            "pupil_diameter": {
+              "type": "number",
+              "description": "瞳孔直径（毫米）"
+            }
+          },
+          "required": ["gaze_point", "blink", "pupil_diameter"],
+          "description": "眼神追踪数据"
+        },
+        "body_pose": {
+          "type": "object",
+          "properties": {
+            "pose": {
+              "type": "string",
+              "description": "姿势标签"
+            },
+            "landmarks": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "x": {"type": "number"},
+                  "y": {"type": "number"},
+                  "z": {"type": "number"}
+                },
+                "required": ["x", "y", "z"]
+              },
+              "description": "关键点坐标数组"
+            }
+          },
+          "required": ["pose", "landmarks"],
+          "description": "肢体姿态数据"
+        },
+        "speech": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "识别出的文本"
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "置信度"
+            },
+            "emotion": {
+              "type": "string",
+              "description": "情感标签"
+            }
+          },
+          "required": ["text", "confidence", "emotion"],
+          "description": "语音识别数据"
+        }
+      },
+      "required": ["eye_tracking", "body_pose", "speech"]
+    }
+  },
+  "required": ["session_id", "timestamp", "user_id", "data"]
+}
